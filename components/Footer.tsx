@@ -1,19 +1,24 @@
+import { getFooterContent } from "@/lib/contentful-content";
 import styles from "./Footer.module.css";
 
-export default function Footer() {
-  const year = new Date().getFullYear();
+export default async function Footer() {
+  const { copyrightText, links } = await getFooterContent();
 
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <p>&copy; {year} Contentful Demo. All rights reserved.</p>
+        <p>{copyrightText}</p>
         <div className={styles.links}>
-          <a href="https://www.contentful.com" target="_blank" rel="noopener noreferrer">
-            Contentful
-          </a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       </div>
     </footer>

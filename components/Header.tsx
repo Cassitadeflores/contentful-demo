@@ -1,17 +1,22 @@
 import Link from "next/link";
+import { getHeaderContent } from "@/lib/contentful-content";
 import styles from "./Header.module.css";
 
-export default function Header() {
+export default async function Header() {
+  const { siteTitle, navLinks } = await getHeaderContent();
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
         <Link href="/" className={styles.logo}>
-          Contentful Demo
+          {siteTitle}
         </Link>
         <nav className={styles.nav}>
-          <Link href="/">Home</Link>
-          <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>
