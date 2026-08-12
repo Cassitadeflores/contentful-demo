@@ -1,0 +1,33 @@
+.footer {
+  border-top: 1px solid #e5e5e5;
+  background: #fafafa;
+  margin-top: auto;
+}
+
+.inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  color: #666666;
+  font-size: 0.875rem;
+}
+
+.links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.links a {
+  color: #666666;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: #111111;
+  text-decoration: underline;
+}
